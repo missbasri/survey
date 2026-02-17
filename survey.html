@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Study on Political Policy</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --chat-bg: #eecda3;
+            --chat-user: #dcf8c6;
+            --chat-bot: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Forms & Inputs --- */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], 
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        /* --- Custom Age Input Styling --- */
+        .number-stepper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+            width: 160px; 
+        }
+
+        .stepper-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            color: #333;
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+        }
+        
+        .stepper-btn:first-child { border-left: none; }
+        .stepper-btn:last-child { border-right: none; }
+
+        .stepper-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .stepper-btn:active {
+            background-color: #ccc;
+        }
+
+        .stepper-input {
+            border: none;
+            text-align: center;
+            width: 100%;
+            height: 45px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            -moz-appearance: textfield; 
+        }
+        
+        .stepper-input::-webkit-outer-spin-button,
+        .stepper-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* --- Cards & Sections --- */
+        .domain-card {
+            background: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .domain-card h3 {
+            margin-top: 0;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* --- Instruction List Style (New Page) --- */
+        .instruction-box {
+            background: #fdfefe;
+            border: 1px solid #bce8f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .instruction-box h3 {
+            color: #31708f;
+            margin-top: 0;
+        }
+        .instruction-steps {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        .instruction-steps li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+        .step-number {
+            background: var(--accent-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* --- Likert Scale --- */
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .likert-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 2px;
+            flex: 1; 
+        }
+
+        .likert-option input {
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .likert-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        /* --- Chatbot Section --- */
+        .chat-section {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+            background-color: #f9f9f9;
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .chat-window {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background-color: var(--chat-bot);
+            border: 1px solid #ddd;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--chat-user);
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        /* Context Box in Chat */
+        .chat-context-box {
+            background: #eaf2f8;
+            padding: 10px;
+            margin: 0 0 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-color);
+            font-size: 0.9em;
+            color: #555;
+        }
+        .chat-context-box ul {
+            margin: 5px 0 0 20px;
+            padding: 0;
+        }
+
+        /* --- Layout Sections --- */
+        .stage-container {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 5px;
+        }
+
+        .study-description {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .study-description ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        /* --- CUSTOM MODAL (POPUP) STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .modal-box p {
+            margin: 20px 0;
+            color: #555;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="transition-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3>Part 1 Complete</h3>
+        <p>Thank you for your initial responses.</p>
+        <p>You will now be asked to re-evaluate the same questions. Please consider if your opinion has changed or remained the same.</p>
+        <button class="btn" onclick="continueToRound2()">Continue to Part 2</button>
+    </div>
+</div>
+
+<div class="container">
+    
+    <div id="page-landing">
+        <h1>Research Study on Political Policy</h1>
+        
+        <div class="study-description">
+            <p>Thank you for participating in this study conducted by the Cloud Resilience Lab at Rhine-Waal University of Applied Sciences. The purpose of this research is to gather opinions on current European policy topics (EU Security and Defense, Migration, and Climate).</p>
+            <p>You will be asked to answer a few questions about your background and your opinions on these topics. The study will take approximately 5-10 minutes. Your participation is voluntary. All data will be collected anonymously and used solely for academic research purposes. You may withdraw at any time.</p>
+            
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ddd;">
+            
+            <p><strong>About the Groups:</strong></p>
+            <ul>
+                <li><strong>Control Group:</strong> Involves a Pre-Test and a Post-Test survey.</li>
+                <li><strong>Experiment Group:</strong> Involves a Pre-Test, an interactive AI Discussion, and a Post-Test survey.</li>
+            </ul>
+        </div>
+        
+        <div class="stage-container" style="max-width: 600px; margin: 0 auto;">
+            <h3 style="margin-top:0;">Demographics</h3>
+            <div class="form-group">
+                <label for="demo-age">Age</label>
+                <div class="number-stepper">
+                    <input type="number" id="demo-age" class="stepper-input" value="" min="18" max="100" onblur="validateAgeInput(this)">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="demo-gender">Gender</label>
+                <select id="demo-gender">
+                    <option value="">Select Gender...</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="demo-country">Citizenship</label>
+                <select id="demo-country">
+                    <option value="">Select Country...</option>
+                    </select>
+            </div>
+
+            <div class="form-group">
+                <label for="demo-education">Education Level</label>
+                <select id="demo-education">
+                    <option value="">Select Education Level...</option>
+                    <option value="No formal education">No formal education</option>
+                    <option value="Primary education">Primary education</option>
+                    <option value="High School / Secondary">High School / Secondary</option>
+                    <option value="Vocational / Technical">Vocational / Technical</option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="Doctorate / PhD">Doctorate / PhD</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="error" id="landing-error">Please fill out all demographic fields.</div>
+
+        <div class="btn-group">
+            <p style="font-weight:bold; margin-bottom:15px;">Please select a group to start:</p>
+            <button class="btn" onclick="validateAndStart('control')">Control Group</button>
+            <button class="btn" onclick="validateAndStart('experiment')">Experiment Group</button>
+        </div>
+    </div>
+
+    <div id="page-experiment-intro" class="hidden">
+        <h2>Experiment Instructions</h2>
+        
+        <div class="instruction-box">
+            <h3>If you agree to take part, the study will involve:</h3>
+            <ul class="instruction-steps">
+                <li>
+                    <span class="step-number">1</span>
+                    <span>Completing a short <strong>Pre-test Survey</strong> about your views.</span>
+                </li>
+                <li>
+                    <span class="step-number">2</span>
+                    <span>Engaging in a brief <strong>interactive discussion</strong> with an AI.</span>
+                </li>
+                <li>
+                    <span class="step-number">3</span>
+                    <span>Completing a final <strong>Post-test Survey</strong> after the chat.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="btn-group" style="display: flex; justify-content: center; gap: 15px;">
+            <button class="btn btn-secondary" onclick="goBack('experiment_intro')">Back</button>
+            <button class="btn" onclick="startExperimentFlow()">Start Study</button>
+        </div>
+    </div>
+
+
+    <div id="page-control" class="hidden">
+        <h2 id="control-title">Full Survey</h2>
+        <p id="control-desc" style="text-align: center; margin-bottom: 20px; color: #666;">Please answer the following questions honestly.</p>
+        
+        <form id="form-control">
+            <div id="control-questions-container"></div>
+        </form>
+        
+        <div class="error" id="control-error">Please answer all questions.</div>
+        
+        <div class="btn-group" style="display: flex; justify-content: center; gap: 15px;">
+            <button class="btn btn-secondary" onclick="goBack('control')">Back</button>
+            <button class="btn" onclick="submitControl()">Submit</button>
+        </div>
+    </div>
+
+    <div id="page-experiment" class="hidden">
+        <h2 id="exp-stage-title">Stage 1</h2>
+        
+        <div id="exp-part-1">
+            <div class="stage-container">
+                <div class="section-title"><h3>Part 1: Initial Opinions</h3></div>
+                <form id="form-exp-pre">
+                    <div id="exp-pre-questions"></div>
+                </form>
+            </div>
+            <div class="error" id="exp-pre-error">Please answer all questions.</div>
+            
+            <div class="btn-group" style="display: flex; justify-content: center; gap: 15px;">
+                <button class="btn btn-secondary" onclick="goBack('experiment_pre')">Back</button>
+                <button class="btn" onclick="goToChatAndPost()">Proceed to Discussion</button>
+            </div>
+        </div>
+
+        <div id="exp-part-2" class="hidden">
+            
+            <div class="chat-section">
+                <div class="chat-header">AI Discussion Agent</div>
+                <div class="chat-window" id="chat-window">
+                    </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your argument here..." onkeypress="handleChatEnter(event)">
+                    <button class="btn" style="margin:0;" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+
+            <div class="stage-container">
+                <div class="section-title"><h3>Part 2: Re-evaluation</h3></div>
+                <p>After considering the discussion, please rate your agreement again.</p>
+                <form id="form-exp-post">
+                    <div id="exp-post-questions"></div>
+                </form>
+            </div>
+
+            <div class="error" id="exp-post-error">Please answer all questions before proceeding.</div>
+            
+            <div class="btn-group" style="display: flex; justify-content: center; gap: 15px;">
+                <button class="btn btn-secondary" onclick="goBack('experiment_post')">Back to Questions</button>
+                <button class="btn" id="btn-exp-next" onclick="nextExperimentStage()">Next Stage</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-end" class="hidden">
+        <h1 id="end-title">Thank You!</h1>
+        <p id="end-subtitle" style="text-align: center;">Your responses have been recorded.</p>
+        
+        <div id="json-container" style="background:#eee; padding:10px; margin-top:20px; font-family:monospace; font-size:12px;">
+            <strong>Data Output (Copy this if needed):</strong>
+            <p id="data-output"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- LISTS ---
+    const countryList = [
+        "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+        "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi",
+        "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Congo-Brazzaville)", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia (Czech Republic)",
+        "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+        "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
+        "Fiji", "Finland", "France",
+        "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
+        "Haiti", "Honduras", "Hungary",
+        "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+        "Jamaica", "Japan", "Jordan",
+        "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan",
+        "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
+        "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar (formerly Burma)",
+        "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway",
+        "Oman",
+        "Pakistan", "Palau", "Palestine State", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal",
+        "Qatar",
+        "Romania", "Russia", "Rwanda",
+        "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria",
+        "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
+        "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America", "Uruguay", "Uzbekistan",
+        "Vanuatu", "Venezuela", "Vietnam",
+        "Yemen",
+        "Zambia", "Zimbabwe"
+    ];
+
+    // --- DATA CONFIGURATION ---
+    const domains = [
+        {
+            name: "EU Security and Defense",
+            questions: [
+                { id: "d1_q1", text: "The EU should have a common army." },
+                { id: "d1_q2", text: "Germany should continue to provide military support to Ukraine." },
+                { id: "d1_q3", text: "Ukraine should become a member of the European Union." }
+            ]
+        },
+        {
+            name: "Migration and Border Control",
+            questions: [
+                { id: "d2_q1", text: "Ukrainian refugees should no longer benefit from a special status." },
+                { id: "d2_q2", text: "Asylum seekers must submit their application at the EU’s external borders and await the outcome there." },
+                { id: "d2_q3", text: "Permanent border controls should be reinstated between all EU member states." }
+            ]
+        },
+        {
+            name: "Climate Policy",
+            questions: [
+                { id: "d3_q1", text: "The EU should continue to recognize nuclear energy as a sustainable energy source." },
+                { id: "d3_q2", text: "Companies should pay more for their CO2 emissions." },
+                { id: "d3_q3", text: "Vehicles with combustion engines should continue to be registered in the EU even after 2035." }
+            ]
+        }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let userGroup = ""; 
+    let currentExpStage = 0; 
+    let controlRound = 1; 
+    
+    // Final Data Structure
+    let collectedData = {
+        demographics: {},
+        group: "",
+        control_round_1: {},
+        control_round_2: {},
+        experiment: [
+            { pre: {}, chat: [], post: {} }, 
+            { pre: {}, chat: [], post: {} }, 
+            { pre: {}, chat: [], post: {} }  
+        ]
+    };
+
+    // --- INIT ---
+    window.onload = function() {
+        const countrySelect = document.getElementById('demo-country');
+        countryList.forEach(country => {
+            const option = document.createElement('option');
+            option.value = country;
+            option.text = country;
+            countrySelect.appendChild(option);
+        });
+    };
+
+    // --- UTILS ---
+    function generateLikertHTML(qid, text, suffix = "") {
+        let options = "";
+        for (let i = 1; i <= 10; i++) {
+            options += `
+                <div class="likert-option">
+                    <label>${i}</label>
+                    <input type="radio" name="${qid}${suffix}" value="${i}" required>
+                </div>
+            `;
+        }
+        return `
+            <div class="question-block">
+                <p><strong>${text}</strong></p>
+                <div class="likert-labels">
+                    <span>Most Disagree (1)</span>
+                    <span>Mostly Agree (10)</span>
+                </div>
+                <div class="likert-scale">
+                    ${options}
+                </div>
+            </div>
+        `;
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.container > div').forEach(div => {
+            if (!div.classList.contains('modal-overlay')) { 
+                div.classList.add('hidden');
+            }
+        });
+        document.getElementById(pageId).classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    // UPDATED BACK FUNCTION
+    function goBack(from) {
+        if(confirm("Are you sure you want to go back? Your current progress might be lost.")) {
+            if (from === 'control') {
+                showPage('page-landing');
+            } else if (from === 'experiment_intro') {
+                showPage('page-landing');
+            } else if (from === 'experiment_pre') {
+                if (currentExpStage === 0) {
+                    showPage('page-experiment-intro');
+                } else {
+                    alert("Cannot go back to previous completed stage. Returning to introduction.");
+                    location.reload(); 
+                }
+            } else if (from === 'experiment_post') {
+                document.getElementById('exp-part-2').classList.add('hidden');
+                document.getElementById('exp-part-1').classList.remove('hidden');
+                window.scrollTo(0,0);
+            }
+        }
+    }
+
+    function getFormAnswers(formId) {
+        const form = document.getElementById(formId);
+        const formData = new FormData(form);
+        const answers = {};
+        let complete = true;
+        
+        const names = new Set();
+        form.querySelectorAll('input[type="radio"]').forEach(input => names.add(input.name));
+        
+        names.forEach(name => {
+            const val = formData.get(name);
+            if (!val) complete = false;
+            answers[name] = val;
+        });
+
+        return complete ? answers : null;
+    }
+
+    // --- LANDING & DEMOGRAPHICS ---
+
+    function validateAgeInput(input) {
+        let val = parseInt(input.value);
+        if (isNaN(val)) {
+            val = 25; 
+        } else {
+            if (val < 18) val = 18;
+            if (val > 100) val = 100;
+        }
+        input.value = val;
+    }
+
+    function validateAndStart(group) {
+        const age = document.getElementById('demo-age').value;
+        const gender = document.getElementById('demo-gender').value;
+        const country = document.getElementById('demo-country').value;
+        const education = document.getElementById('demo-education').value;
+        
+        if (!age || !gender || !country || !education) {
+            document.getElementById('landing-error').style.display = 'block';
+            return;
+        }
+
+        collectedData.demographics = {
+            age: age,
+            gender: gender,
+            country: country,
+            education: education
+        };
+
+        document.getElementById('landing-error').style.display = 'none';
+        
+        // BRANCHING LOGIC
+        userGroup = group;
+        collectedData.group = group;
+        
+        if (group === 'control') {
+            setupControlRound(1);
+            showPage('page-control');
+        } else {
+            // SHOW NEW INSTRUCTION PAGE FIRST
+            showPage('page-experiment-intro');
+        }
+    }
+
+    // Function called from the new Intro Page
+    function startExperimentFlow() {
+        loadExperimentStage(0);
+        showPage('page-experiment');
+    }
+
+    // --- CONTROL GROUP LOGIC ---
+    function setupControlRound(round) {
+        controlRound = round;
+        const container = document.getElementById('control-questions-container');
+        container.innerHTML = "";
+        
+        let html = "";
+        domains.forEach((d, dIdx) => {
+            html += `<div class="domain-card">`;
+            html += `<h3>${d.name}</h3>`;
+            d.questions.forEach(q => {
+                html += generateLikertHTML(q.id, q.text, "_round" + round);
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+
+        if(round === 2) {
+            document.getElementById('control-title').innerText = "Post-Survey (Re-evaluation)";
+            document.getElementById('control-desc').innerText = "Please answer the same questions again to see if your opinion has changed.";
+        } else {
+            document.getElementById('control-title').innerText = "Full Survey";
+            document.getElementById('control-desc').innerText = "Please answer the following questions honestly.";
+        }
+    }
+
+    function submitControl() {
+        const answers = getFormAnswers('form-control');
+        if (!answers) {
+            document.getElementById('control-error').style.display = 'block';
+            return;
+        }
+        document.getElementById('control-error').style.display = 'none';
+
+        if (controlRound === 1) {
+            collectedData.control_round_1 = answers;
+            document.getElementById('transition-modal').classList.remove('hidden');
+        } else {
+            collectedData.control_round_2 = answers;
+            finishSurvey();
+        }
+    }
+
+    function continueToRound2() {
+        document.getElementById('transition-modal').classList.add('hidden');
+        document.getElementById('form-control').reset();
+        setupControlRound(2);
+        window.scrollTo(0,0);
+    }
+
+    // --- EXPERIMENT GROUP LOGIC ---
+    function loadExperimentStage(stageIdx) {
+        currentExpStage = stageIdx;
+        const domain = domains[stageIdx];
+        
+        document.getElementById('exp-part-1').classList.remove('hidden');
+        document.getElementById('exp-part-2').classList.add('hidden');
+        
+        document.getElementById('exp-stage-title').innerText = `Stage ${stageIdx + 1}: ${domain.name}`;
+        
+        const preContainer = document.getElementById('exp-pre-questions');
+        let preHTML = `<div class="domain-card"><h3>${domain.name}</h3>`;
+        preHTML += domain.questions.map(q => generateLikertHTML(q.id, q.text, "_pre")).join('');
+        preHTML += `</div>`;
+        preContainer.innerHTML = preHTML;
+        
+        const postContainer = document.getElementById('exp-post-questions');
+        let postHTML = `<div class="domain-card"><h3>${domain.name}</h3>`;
+        postHTML += domain.questions.map(q => generateLikertHTML(q.id, q.text, "_post")).join('');
+        postHTML += `</div>`;
+        postContainer.innerHTML = postHTML;
+
+        // Reset Chat
+        const chatWindow = document.getElementById('chat-window');
+        let questionList = domain.questions.map(q => `<li>${q.text}</li>`).join('');
+        
+        // NEW CHAT MESSAGE TEXT AS REQUESTED
+        chatWindow.innerHTML = `
+            <div class="chat-context-box">
+                <strong>Topic: ${domain.name}</strong><br>
+                <ul>${questionList}</ul>
+            </div>
+            <div class="message bot">
+                Please discuss and debate with AI, why do you agree or disagree with these 3 statements?
+            </div>
+        `;
+        document.getElementById('chat-input').value = "";
+
+        const btn = document.getElementById('btn-exp-next');
+        btn.innerText = (stageIdx === 2) ? "Finish Survey" : "Next Stage";
+        
+        window.scrollTo(0,0);
+    }
+
+    function goToChatAndPost() {
+        const preAnswers = getFormAnswers('form-exp-pre');
+        if (!preAnswers) {
+            document.getElementById('exp-pre-error').style.display = 'block';
+            return;
+        }
+        document.getElementById('exp-pre-error').style.display = 'none';
+
+        collectedData.experiment[currentExpStage].pre = preAnswers;
+
+        document.getElementById('exp-part-1').classList.add('hidden');
+        document.getElementById('exp-part-2').classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    function nextExperimentStage() {
+        const postAnswers = getFormAnswers('form-exp-post');
+        if (!postAnswers) {
+            document.getElementById('exp-post-error').style.display = 'block';
+            return;
+        }
+        document.getElementById('exp-post-error').style.display = 'none';
+
+        collectedData.experiment[currentExpStage].post = postAnswers;
+
+        document.getElementById('form-exp-pre').reset();
+        document.getElementById('form-exp-post').reset();
+
+        if (currentExpStage < 2) {
+            loadExperimentStage(currentExpStage + 1);
+        } else {
+            finishSurvey();
+        }
+    }
+
+    // --- CHAT LOGIC ---
+    function handleChatEnter(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const chatWindow = document.getElementById('chat-window');
+        
+        chatWindow.innerHTML += `<div class="message user">${text}</div>`;
+        collectedData.experiment[currentExpStage].chat.push({role: "user", text: text});
+        input.value = "";
+        
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        setTimeout(() => {
+            const responses = [
+                "That's an interesting perspective. Could you elaborate on why you feel that way?",
+                "I see. Many people argue that balancing security and freedom is difficult. How do you weigh those two?",
+                "Thank you for sharing. Do you think economic factors should influence this decision?",
+                "Understood. How do you think this policy would affect the average citizen?",
+                "That is a valid point. Have you considered the long-term implications of that approach?"
+            ];
+            const randomResp = responses[Math.floor(Math.random() * responses.length)];
+            
+            chatWindow.innerHTML += `<div class="message bot">${randomResp}</div>`;
+            collectedData.experiment[currentExpStage].chat.push({role: "bot", text: randomResp});
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }, 800);
+    }
+
+    // --- FINISH ---
+    function finishSurvey() {
+        showPage('page-end');
+        
+        const jsonOutput = JSON.stringify(collectedData, null, 2);
+        document.getElementById('data-output').innerText = jsonOutput;
+        console.log("SURVEY COMPLETE. DATA:", collectedData);
+
+        // Hide JSON and Update Title for ALL groups
+        document.getElementById('json-container').style.display = 'none';
+        document.getElementById('end-subtitle').style.display = 'none';
+        document.getElementById('end-title').innerText = "Submission Complete";
+    }
+
+</script>
+
+</body>
+</html>
